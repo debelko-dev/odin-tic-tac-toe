@@ -43,12 +43,17 @@ function Game(playerOne, playerTwo) {
     }
 
     this.winner = function (sign){
+
+        const message = document.querySelector('#result');
+
         if(this.playerOne.sign === sign){
             console.log(`${this.playerOne.name} win!`)
             this.playerOne.increaseScore();
+            message.textContent = `${this.playerOne.name} win!`;
         } else if (this.playerTwo.sign === sign){
             console.log(`${this.playerTwo.name} win!`)
             this.playerTwo.increaseScore();
+            message.textContent = `${this.playerTwo.name} win!`;
         }
 
         this.playerOne.showScore();
@@ -60,7 +65,10 @@ function Game(playerOne, playerTwo) {
     }
     
     this.checkWinner = function(){
+
+        document.querySelector('#result').textContent = ''; // reset result field
         // Horisontal line winner checking
+        
         for(let i of this.gameBoard){
             if(i[0] === i[1] && i[1] === i[2]){
                 if (this.playerOne.sign === i[0]){
@@ -112,6 +120,7 @@ function Game(playerOne, playerTwo) {
             && this.gameBoard[2][2] !== undefined
             ){
                 this.resetGameBoard();
+                document.querySelector('#result').textContent = 'TIE';
             }
     }
 }
@@ -148,6 +157,8 @@ function printBoard(array){
         if(cell.id === 'eight') {cell.textContent = array[2][1];}
         if(cell.id === 'nine') {cell.textContent = array[2][2];}
     }
+    updateNamesAndScores();
+    
 }
 
 function makeTurn(e){
@@ -164,10 +175,28 @@ function makeTurn(e){
     printBoard(game.gameBoard);
 }
 
+function updateNamesAndScores(){
+    const firstNameScore = document.querySelector('#player-one');
+    const secondNameScore = document.querySelector('#player-two');
+
+    firstNameScore.textContent = `${playerOne.name}: ${playerOne.score}`;
+    secondNameScore.textContent = `${playerTwo.name}: ${playerTwo.score}`;
+
+    if(playerOne.isYourTurn === true){
+        firstNameScore.classList.add('your-turn');
+        secondNameScore.classList.remove('your-turn');
+    } else {
+        firstNameScore.classList.remove('your-turn');
+        secondNameScore.classList.add('your-turn');
+    }
+
+}
+
 
 
 const playerOne = new Player('Player 1', 'X', true);
 const playerTwo = new Player('Player 2', 'O', false);
+updateNamesAndScores();
 
 const game = new Game(playerOne, playerTwo);
 
@@ -175,6 +204,34 @@ const gameBoard = document.querySelector('#game-board');
 const cells = document.querySelectorAll('#game-board > div');
 
 gameBoard.addEventListener('click', makeTurn);
-console.log(cells);
 
-printBoard(game.gameBoard);
+
+// add dialog for Players name
+const dialog = document.querySelector('dialog');
+const showButton = document.querySelector('#new-game');
+const cancelButton = document.querySelector('#cancel');
+const form = document.querySelector('form');
+
+showButton.addEventListener('click', () => {
+    dialog.showModal();
+})
+
+cancelButton.addEventListener('click', (e) => {
+    e.preventDefault();
+    dialog.close();
+})
+
+form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const firstPlayerName = document.querySelector('#first-name');
+    const secondPlayerName = document.querySelector('#second-name');
+
+    playerOne.name = firstPlayerName.value;
+    playerTwo.name = secondPlayerName.value;
+    playerOne.resetScore();
+    playerTwo.resetScore();
+    playerOne.isYourTurn = true;
+    playerTwo.isYourTurn = false;
+    updateNamesAndScores();
+    dialog.close();
+})

@@ -7,6 +7,22 @@
     <title>Document</title>
 </head>
 <body>
+    <dialog>
+        <form>
+            <div>
+                <label for="title">
+                    <span>First Player*</span>
+                    <input type="text" id="first-name" required>
+                </label>
+                <label for="author">
+                    <span>Second Player*</span>
+                    <input type="text" id="second-name" required>
+                </label>
+                <button id="addbutton" type="submit">Add</button>
+                <button id="cancel">Cancel</button>
+            </div>
+        </form>
+    </dialog>
     <div class="container">
         <h1>Tic Tac Toe</h1>
         <button id="new-game">new game</button>
@@ -25,6 +41,7 @@
             <div id="eight"></div>
             <div id="nine"></div>
         </div>
+        <div id="result">Result</div>
     </div>
 
 
