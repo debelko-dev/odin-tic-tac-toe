@@ -49,11 +49,11 @@ function Game(playerOne, playerTwo) {
         if(this.playerOne.sign === sign){
             console.log(`${this.playerOne.name} win!`)
             this.playerOne.increaseScore();
-            message.textContent = `${this.playerOne.name} win!`;
+            message.textContent = `${this.playerOne.name} wins!`;
         } else if (this.playerTwo.sign === sign){
             console.log(`${this.playerTwo.name} win!`)
             this.playerTwo.increaseScore();
-            message.textContent = `${this.playerTwo.name} win!`;
+            message.textContent = `${this.playerTwo.name} wins!`;
         }
 
         this.playerOne.showScore();
