@@ -75,10 +75,9 @@ function Game(playerOne, playerTwo) {
         }
         // Diagonal line winner checking
         if ((this.gameBoard[0][0] === this.gameBoard[1][1]
-            && this.gameBoard[1][1] === this.gameBoard[2][2])
+                && this.gameBoard[1][1] === this.gameBoard[2][2])
             || (this.gameBoard[2][0] === this.gameBoard[1][1] 
-            && this.gameBoard[1][1] === this.gameBoard[0][2]
-            )
+                && this.gameBoard[1][1] === this.gameBoard[0][2])
         ){
             if (this.playerOne.sign === this.gameBoard[1][1]){
                     this.winner(this.playerOne.sign);
@@ -89,9 +88,6 @@ function Game(playerOne, playerTwo) {
                 }
         }
         // Game flow
-        while(true){
-            break;
-        }
     }
 }
 
@@ -115,9 +111,8 @@ function Player(name, sign, isYourTurn){
 
 }
 
-const playerOne = new Player('Vasya', 'X', true);
-const playerTwo = new Player('Oleg', 'O', false);
+const playerOne = new Player('Player 1', 'X', true);
+const playerTwo = new Player('Player 2', 'O', false);
 
 const game = new Game(playerOne, playerTwo);
 
-game.turn(1,1, playerOne);

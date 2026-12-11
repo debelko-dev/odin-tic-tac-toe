@@ -1,0 +1,95 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    font-family: monospace;
+
+}
+
+.container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+}
+
+#score {
+    display: flex;
+    width: 500px;
+    justify-content: space-between;
+}
+
+#new-game{
+    background-color: white;
+    width: 250px;
+    border: 1px solid black;
+    padding: 3px;
+    margin: 15px;
+}
+
+#new-game:hover{
+    background-color: rgb(209, 209, 209);
+    cursor: pointer;
+}
+
+h1{
+    font-size: 2.5em;
+    margin-top: 20px;
+}
+
+#game-board {
+
+    display: flex;
+    flex-wrap: wrap;
+
+    width: 460px;
+    margin-top: 40px;
+}
+
+#game-board > div {
+    width: 150px;
+    height: 150px;
+    border: 1px solid black;
+}
+
+#game-board > #one{
+    border-top: none;
+    border-left: none;
+}
+
+#game-board > #two{
+    border-top: none;
+}
+
+#game-board > #three{
+    border-top: none;
+    border-right: none;
+}
+
+#game-board > #four{
+    border-left: none;
+}
+
+#game-board > #six{
+    border-right: none;
+}
+
+#game-board > #seven{
+    border-bottom: none;
+    border-left: none;
+}
+
+#game-board > #eight{
+    border-bottom: none;
+
+}
+
+#game-board > #nine{
+    border-bottom: none;
+    border-right: none;
+}
+
+#game-board > div:hover {
+    background-color: rgb(209, 209, 209);
+    cursor: pointer;
+}
